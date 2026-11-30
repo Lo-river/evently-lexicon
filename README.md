@@ -20,4 +20,4 @@ Open `index.html` in a browser, or use Live Server in VS Code.
 
 ## License 
 
-My own code is licensed under the MIT License (see [LICENSE](LICENSE)). The starter code, design images and assignment description belongs to Lexicon (see [COPYRIGHT.md](COPYRIGHT.md)). The original assignment is kept in [ASSIGNMENT.md](ASSIGGNMENT.md).
+My own code is licensed under the MIT License (see [LICENSE](LICENSE)). The starter code, design images and assignment description belong to Lexicon (see [COPYRIGHT.md](COPYRIGHT.md)). The original assignment is kept in [ASSIGNMENT.md](ASSIGNMENT.md).
