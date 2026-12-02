@@ -516,6 +516,18 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   cursor: pointer;
 }
 
+/* Heart fills when the checkbox is checked (no js) */
+.like-icon:has(input:checked) svg {
+  fill: currentColor;
+}
+
+/* Visible focus ring, since the checkbox is hidden */
+.like-icon:has(input:focus-visible) {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 /* Tag + date on one row, title and place full width */
 .event-card-header {
   display: grid;
