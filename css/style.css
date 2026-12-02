@@ -103,6 +103,7 @@ h4,
 h5,
 h6 {
   color: var(--color-heading);
+  font-weight: 700;
   text-wrap: balance;
   line-height: 1.1;
 }
@@ -132,6 +133,10 @@ body {
   background-color: var(--color-bg);
   line-height: 1.5;
 }
+
+/* ==========================================
+    Utilities
+   ========================================== */
 
 /* Screen-reader utility (Visually Hidden) */
 .visually-hidden {
@@ -165,6 +170,10 @@ body {
 .skip-link:focus {
   transform: none;
 }
+
+/* ==========================================
+    Layout
+   ========================================== */
 
 /* Kevin Powell's content-grid layout pattern */
 /*
@@ -211,6 +220,10 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   grid-template-columns: inherit;
 }
 
+/* ==========================================
+    Components
+   ========================================== */
+
 /* Button: links and buttons that look like buttons */
 .button {
   display: inline-block;
@@ -241,12 +254,9 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   letter-spacing: 0.05em;
 }
 
-.form-find-event {
-  background-color: var(--color-bg-search);
-}
-.event-benefits {
-  background-color: var(--color-bg-benefits);
-}
+/* ==========================================
+    Header
+   ========================================== */
 
 .header-inner {
   display: flex;
@@ -314,6 +324,10 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   }
 }
 
+/* ==========================================
+    Hero
+   ========================================== */
+
 .hero {
   display: grid;
   gap: calc(var(--spacing) * 8);
@@ -370,4 +384,71 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
+}
+
+/* ==========================================
+    Search Form
+   ========================================== */
+
+.form-find-event {
+  background-color: var(--color-bg-search);
+  row-gap: calc(var(--spacing) * 6);
+  padding-block: calc(var(--spacing) * 8);
+}
+
+.form-find-event h2 {
+  font-size: var(--font-size-lg);
+}
+
+.search-form {
+  display: grid;
+  align-items: end;
+  gap: calc(var(--spacing) * 4);
+}
+
+.search-form .button {
+  height: 2.75rem;
+}
+
+.form-field {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+}
+
+.form-field label {
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.form-field :is(input, select) {
+  width: 100%;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-base);
+  height: 2.75rem;
+}
+
+/* Tablet: 2 columns gives exactly Sökord|Kategori, Datum|Knapp */
+@media (width >= 48rem) {
+  .search-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: everything on one row, button only as wide as it needs */
+@media (width >= 64rem) {
+  .search-form {
+    grid-template-columns: repeat(3, 1fr) auto;
+  }
+}
+
+/* ==========================================
+    Benefits
+   ========================================== */
+
+.event-benefits {
+  background-color: var(--color-bg-benefits);
 }

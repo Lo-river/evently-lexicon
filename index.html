@@ -121,28 +121,31 @@
       </section>
       <section class="form-find-event full-width">
         <h2>Hitta rätt evenemang</h2>
-        <form id="search" name="search">
-          <label for="search-event">Sökord</label>
-          <input
-            type="text"
-            id="search-event"
-            name="search-event"
-            placeholder="Sök på t.ex. konsert, yoga..."
-          />
-
-          <label for="search-category-select">Kategori</label>
-          <select id="search-category-select" name="search-category">
-            <option value="">Alla kategorier</option>
-            <option value="concert">Konsert</option>
-            <option value="market">Marknad</option>
-            <option value="workshop">Workshop</option>
-            <option value="family">Familj</option>
-            <option value="sport-health">Sport/Hälsa</option>
-          </select>
-
-          <label for="search-date">Datum</label>
-          <input type="date" name="search-date" id="search-date" />
-
+        <form id="search" name="search" class="search-form">
+          <div class="form-field">
+            <label for="search-event">Sökord</label>
+            <input
+              type="text"
+              id="search-event"
+              name="search-event"
+              placeholder="Sök på t.ex. konsert, yoga..."
+            />
+          </div>
+          <div class="form-field">
+            <label for="search-category-select">Kategori</label>
+            <select id="search-category-select" name="search-category">
+              <option value="">Alla kategorier</option>
+              <option value="concert">Konsert</option>
+              <option value="market">Marknad</option>
+              <option value="workshop">Workshop</option>
+              <option value="family">Familj</option>
+              <option value="sport-health">Sport/Hälsa</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="search-date">Datum</label>
+            <input type="date" name="search-date" id="search-date" />
+          </div>
           <button type="submit" class="button">Sök evenemang</button>
         </form>
       </section>
