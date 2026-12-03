@@ -357,7 +357,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   gap: calc(var(--spacing) * 3);
 }
 
-/* Simplified for now, hopefully change thursday. (allowed in ASSIGNMENT.md) */
+/* Mobile: three square images in a row */
 .hero-images {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -372,18 +372,36 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   border-radius: var(--radius-md);
 }
 
-/* Tablet: buttons side by side */
+/* Tablet: buttons side by side, three tall images of different widths*/
 @media (width >= 48rem) {
   .hero-buttons {
     flex-direction: row;
   }
+
+  .hero-images {
+    grid-template-columns: 1.7fr 1fr 1.35fr;
+    grid-auto-rows: 20rem;
+  }
+
+  .hero-images img {
+    aspect-ratio: auto;
+  }
 }
 
-/* Desktop: text left, image right */
+/* Desktop: text left, image right (one big, two stacked) */
 @media (width >= 64rem) {
   .hero {
     grid-template-columns: 1fr 1fr;
     align-items: center;
+  }
+
+  .hero-images {
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: repeat(2, 14rem);
+  }
+
+  .hero-images img:first-child {
+    grid-row: span 2;
   }
 }
 
