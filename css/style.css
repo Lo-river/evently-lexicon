@@ -452,3 +452,105 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 .event-benefits {
   background-color: var(--color-bg-benefits);
 }
+
+/* ==========================================
+    Event Cards
+   ========================================== */
+
+.inspiration {
+  display: grid;
+  gap: calc(var(--spacing) * 6);
+  padding-block: calc(var(--spacing) * 8);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 4);
+}
+
+.section-header h2 {
+  font-size: var(--font-size-xl);
+}
+
+.link-arrow {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* 1, 2 or 3 columns without media queries */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: calc(var(--spacing) * 4);
+}
+
+.event-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.event-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.like-icon {
+  position: absolute;
+  top: calc(var(--spacing) * 3);
+  right: calc(var(--spacing) * 3);
+  display: grid;
+  place-items: center;
+  padding: var(--spacing);
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Heart fills when the checkbox is checked (no js) */
+.like-icon:has(input:checked) svg {
+  fill: currentColor;
+}
+
+/* Visible focus ring, since the checkbox is hidden */
+.like-icon:has(input:focus-visible) {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Tag + date on one row, title and place full width */
+.event-card-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4);
+}
+
+.event-card-header .tag {
+  justify-self: start;
+}
+
+.event-card-title,
+.location-title {
+  grid-column: 1 / -1;
+}
+
+.event-card-title {
+  font-size: var(--font-size-md);
+}
+
+.event-date,
+.location-title {
+  font-size: var(--font-size-sm);
+}
