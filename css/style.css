@@ -446,14 +446,6 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 /* ==========================================
-    Benefits
-   ========================================== */
-
-.event-benefits {
-  background-color: var(--color-bg-benefits);
-}
-
-/* ==========================================
     Event Cards
    ========================================== */
 
@@ -481,11 +473,22 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   font-weight: 600;
 }
 
-/* 1, 2 or 3 columns without media queries */
+/* 1 column on mobile, 2 on tablet, 3 on desktop. Same breakpoints as the search form, so they change together */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
   gap: calc(var(--spacing) * 4);
+}
+
+@media (width >= 48rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .event-card {
@@ -553,4 +556,66 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 .event-date,
 .location-title {
   font-size: var(--font-size-sm);
+}
+
+/* ==========================================
+    Benefits
+   ========================================== */
+
+.event-benefits {
+  background-color: var(--color-bg-benefits);
+  padding-block: calc(var(--spacing) * 16);
+}
+
+.benefits-list {
+  display: grid;
+  gap: calc(var(--spacing) * 12);
+}
+
+.event-benefits-card {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--spacing) * 2);
+  text-align: center;
+}
+.event-benefits-card h3 {
+  font-size: var(--font-size-md);
+}
+
+.event-benefits-card p {
+  max-width: 32ch;
+  font-size: var(--font-size-sm);
+}
+
+/* Circle around the icon */
+.event-benefits-icon {
+  box-sizing: content-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: calc(var(--spacing) * 5);
+  border-radius: 50%;
+  background-color: var(--color-icon-bg);
+  color: var(--color-heading);
+}
+
+@media (width >= 48rem) {
+  .benefits-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--spacing) * 8);
+  }
+}
+
+/* Desktop: icon to the left of title + text */
+@media (width >= 64rem) {
+  .event-benefits-card {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    column-gap: calc(var(--spacing) * 6);
+    text-align: start;
+  }
+
+  .event-benefits-icon {
+    grid-row: span 2;
+    align-self: center;
+  }
 }
