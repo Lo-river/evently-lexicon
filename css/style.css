@@ -254,6 +254,26 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   letter-spacing: 0.05em;
 }
 
+.tag[data-category="market"] {
+  --tag-bg: var(--emerald-100);
+  --tag-text: var(--emerald-800);
+}
+
+.tag[data-category="workshop"] {
+  --tag-bg: var(--orange-100);
+  --tag-text: var(--orange-800);
+}
+
+.tag[data-category="family"] {
+  --tag-bg: var(--pink-100);
+  --tag-text: var(--pink-800);
+}
+
+.tag[data-category="sport"] {
+  --tag-bg: var(--blue-100);
+  --tag-text: var(--blue-800);
+}
+
 /* ==========================================
     Header
    ========================================== */
@@ -450,8 +470,21 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   height: 2.75rem;
 }
 
+/* Mobile design (414px) has a narrower form. Only when there is room for it */
+@media (width >= 25rem) {
+  .form-find-event h2,
+  .search-form {
+    margin-inline: calc(var(--spacing) * 8);
+  }
+}
+
 /* Tablet: 2 columns gives exactly Sökord|Kategori, Datum|Knapp */
 @media (width >= 48rem) {
+  .form-find-event h2,
+  .search-form {
+    margin-inline: 0;
+  }
+
   .search-form {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -478,11 +511,12 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: end;
   gap: calc(var(--spacing) * 4);
 }
 
 .section-header h2 {
+  flex: 1;
   font-size: var(--font-size-xl);
 }
 
