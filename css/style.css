@@ -1,9 +1,7 @@
 :root {
   /* Fonts */
-  --font-inter:
-    "Inter", system-ui, -apple-system, sans-serif; /* Keep it like this until i asked about the Inter/poppins question, then change to variabel "font-body"*/
-  --font-poppins:
-    "Poppins", system-ui, -apple-system, sans-serif; /* Save for now, check with Robert & Peter cause in the reference pictures you can see  the small " a " doesn't match the headings */
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-poppins: "Poppins", system-ui, -apple-system, sans-serif;
 
   /* Brand Colors */
   --purple-100: oklch(95.6% 0.028 282);
@@ -57,8 +55,7 @@
   --font-size-xl: 1.875rem; /* 30px */
   --font-size-hero: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); /* 40-72px */
 
-  /* Spacing */
-  /* Spacing: calc(var(--spacing) * n)
+  /* Spacing: Spacing: calc(var(--spacing) * n)
     n	1	2	3	4	6	8	12	16	24
     px	4	8	12	16	24	32	48	64	96 */
   --spacing: 0.25rem;
@@ -108,7 +105,7 @@ h6 {
   line-height: 1.1;
 }
 
-/* Avoid long text breaking the layout overflows Source: Josh Comeau, Custom CSS Reset */
+/* Long words wrap instead of breaking the layout. Source: Josh Comeau, Custom CSS Reset */
 h1,
 h2,
 h3,
@@ -121,10 +118,6 @@ p {
 
 p {
   text-wrap: pretty;
-}
-
-html {
-  color-scheme: light; /*add dark mode*/
 }
 
 body {
@@ -392,7 +385,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   border-radius: var(--radius-md);
 }
 
-/* Tablet: buttons side by side, three tall images of different widths*/
+/* Tablet: buttons side by side, three tall images of different widths */
 @media (width >= 48rem) {
   .hero-buttons {
     flex-direction: row;
@@ -478,7 +471,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   }
 }
 
-/* Tablet: 2 columns gives exactly Sökord|Kategori, Datum|Knapp */
+/* Tablet: 4 columns. Sökord|Kategori take 2 each, Datum takes 3, button 1 */
 @media (width >= 48rem) {
   .form-find-event h2,
   .search-form {
@@ -486,7 +479,15 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   }
 
   .search-form {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .search-form .form-field {
+    grid-column: span 2;
+  }
+  
+  .search-form .form-field:nth-child(3) {
+    grid-column: span 3;
   }
 }
 
@@ -494,6 +495,11 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 @media (width >= 64rem) {
   .search-form {
     grid-template-columns: repeat(3, 1fr) auto;
+  }
+
+  .search-form .form-field,
+  .search-form .form-field:nth-child(3) {
+    grid-column: auto;
   }
 }
 
