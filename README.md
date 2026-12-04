@@ -2,7 +2,9 @@
 
 A responsive landing page for Evently, a fictional site for discovering local events. Built with semantic HTML and CSS as part of Lexicon's front-end developer program (week 5, HTML/CSS).
 
-> Work in progress. Deadline: December 4, 2026.
+> Deadline: December 4, 2026.
+
+**Live site:** https://lo-river.github.io/evently-lexicon/
 
 ## Built with
 
